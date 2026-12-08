@@ -5,16 +5,22 @@ description = "Scripts that build the RFS v3 products"
 requires-python = ">=3.14"
 dependencies = [
     "boto3>=1.43.103",
+    "botocore>=1.43.103",
+    "cdsapi>=0.7.7",
+    "dask",
+    "eccodes",
     "geopandas>=1.1",
-    "numba>=0.67",
+    "google-crc32c>=1.8.0",
     "numcodecs>=0.16",
     "numpy==2.5.3",
     "pandas>=3.0.5,<4",
     "pyarrow>=25.0.1",
     "pyproj>=3.8",
     "river-route",
+    "scipy",
     "shapely>=2.1",
-    "xarray==2026.7.0",
+    "tqdm",
+    "xarray",
     "zarr>=3.3,<4",
 ]
 
@@ -25,6 +31,13 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 py-modules = ["rfs_spec"]
+
+[tool.uv]
+# same as river-route: macOS and Linux only and the lock resolves for the Python that eccodeslib publishes wheels for
+environments = [
+    "sys_platform == 'darwin' and python_full_version < '3.15'",
+    "sys_platform == 'linux' and python_full_version < '3.15'",
+]
 
 [tool.uv.sources]
 river-route = { path = "../river-route", editable = true }
